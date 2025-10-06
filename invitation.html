@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Vaastu Invitation — You're Invited</title>
+  <style>
+    :root{--gold:#d6a14b;--bg:#fffdf6;--accent:#6b3b1f}
+    html,body{height:100%;margin:0;font-family:Inter, "Noto Sans", system-ui, -apple-system, sans-serif;background:var(--bg);color:#222}
+    .wrap{min-height:100%;display:flex;align-items:center;justify-content:center;padding:24px}
+    .card{width:980px;max-width:98%;background:white;border-radius:16px;box-shadow:0 12px 40px rgba(17,17,17,0.12);overflow:hidden;border:6px solid rgba(214,161,75,0.12)}
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:0}
+    @media(max-width:900px){.hero{grid-template-columns:1fr} .right{order:2}}
+    .left{position:relative;min-height:420px;background:linear-gradient(180deg,rgba(0,0,0,0.18),rgba(0,0,0,0.22));display:flex;flex-direction:column;justify-content:flex-end;padding:20px}
+    .house-media{position:absolute;inset:0;object-fit:cover;width:100%;height:100%}
+    .overlay{position:relative;z-index:2;color:white;text-shadow:0 6px 18px rgba(0,0,0,0.5)}
+    .title{font-size:28px;font-weight:700;letter-spacing:0.2px;margin:0}
+    .subtitle{margin-top:6px;font-size:14px;opacity:0.95}
+    .right{padding:28px 26px;background:linear-gradient(180deg,#fff, #fffaf2);display:flex;flex-direction:column;justify-content:space-between}
+    .info{margin-bottom:12px}
+    .label{font-weight:600;color:var(--accent);font-size:13px}
+    .small{font-size:13px;color:#444;margin-top:6px}
+    .guest{margin-top:12px;padding:14px;border-radius:10px;border:1px dashed rgba(107,59,31,0.12);background:linear-gradient(180deg,#fff,#fffefc)}
+    .guest strong{display:block;font-size:20px;color:var(--accent)}
+    .cta{display:flex;gap:10px;margin-top:14px}
+    .btn{padding:10px 14px;border-radius:10px;border:0;background:var(--accent);color:white;font-weight:700;cursor:pointer}
+    .btn.secondary{background:transparent;color:var(--accent);border:2px solid rgba(107,59,31,0.08)}
+    .footer{padding:10px 18px;background:linear-gradient(180deg,rgba(214,161,75,0.06),transparent);text-align:center;font-size:13px;color:#5b3e2b}
+    .toran{height:64px;background:linear-gradient(90deg,rgba(214,161,75,0.15),transparent);display:flex;align-items:center;justify-content:center}
+    .toran svg{width:120px;opacity:0.95}
+    .controls{display:flex;gap:8px;align-items:center}
+    input[type=text]{padding:8px 10px;border-radius:8px;border:1px solid #e6e0d6;width:100%}
+    .note{font-size:12px;color:#666;margin-top:8px}
+    .video-player{width:100%;height:100%;object-fit:cover}
+  </style>
+</head>
+<body>
+  <!--
+    Instructions:
+    1) Replace `house.jpg` and `house.mp4` with your actual file names.
+    2) Host this single HTML and the media files on any static host (GitHub Pages, Netlify, or your own server).
+    3) Share the link with a query parameter ?name=YourGuestName  e.g. https://site.com/invite.html?name=Bhavesh
+  -->
+
+  <div class="wrap">
+    <div class="card">
+
+      <div class="toran">
+        <!-- simple decorative mandala / toran -->
+        <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden>
+          <circle cx="32" cy="32" r="30" fill="none" stroke="rgba(214,161,75,0.65)" stroke-width="3"/>
+          <path d="M32 6 L35 20 L49 18 L37 28 L44 42 L32 34 L20 42 L27 28 L15 18 L29 20 Z" fill="rgba(214,161,75,0.14)" stroke="rgba(214,161,75,0.45)"/>
+        </svg>
+      </div>
+
+      <div class="hero">
+        <div class="left">
+          <!-- Use either image or video. Replace src with your file names. If hosting externally, use full URL -->
+          <img id="bgImage" class="house-media" src="/mnt/data/WhatsApp Image 2025-08-27 at 12.30.08 PM.jpeg" alt="House photo"/>
+          <!-- If you prefer video, uncomment video tag and upload file to same folder as HTML -->
+          <!-- <video id="bgVideo" class="house-media video-player" autoplay muted loop playsinline src="/mnt/data/WhatsApp Video 2025-08-27 at 12.30.15 PM.mp4"></video> -->
+
+          <div class="overlay" style="padding:22px;">
+            <h1 class="title">Shubh Vaastu Poojan</h1>
+            <div class="subtitle">Aditya &amp; Family invite you to the housewarming of our new home</div>
+            <div class="small">Date: <strong id="dateText">12 Oct 2025</strong> &nbsp; • &nbsp; Time: <strong id="timeText">11:00 AM</strong></div>
+          </div>
+        </div>
+
+        <div class="right">
+          <div>
+            <div class="info">
+              <div class="label">Venue</div>
+              <div class="small">123, Shanti Nagar, Thakarnagar, Ahmedabad (near Temple)</div>
+            </div>
+
+            <div class="info">
+              <div class="label">Rituals</div>
+              <div class="small">Vaastu Poojan • Havan • Bhog • Aashirwad</div>
+            </div>
+
+            <div class="guest">
+              <div class="label">Invited Guest</div>
+              <strong id="guestName">Guest</strong>
+              <div class="note" id="customNote">We look forward to your blessings.</div>
+            </div>
+
+            <div class="cta">
+              <button id="rsvpBtn" class="btn">RSVP</button>
+              <button id="shareBtn" class="btn secondary">Generate Share Link</button>
+            </div>
+
+            <div style="margin-top:10px;font-size:13px;color:#666">Shareable link: <input id="shareLink" type="text" readonly /></div>
+
+            <div style="margin-top:12px">
+              <div class="label">Personalize</div>
+              <div style="display:flex;gap:8px;margin-top:8px">
+                <input id="nameInput" type="text" placeholder="Enter guest name" />
+                <button id="applyBtn" class="btn">Apply</button>
+              </div>
+              <div class="note">Tip: After Personalize, click "Generate Share Link". Share the URL with ?name=GuestName to let each guest see their name.</div>
+            </div>
+
+          </div>
+
+          <div style="margin-top:12px;display:flex;flex-direction:column;gap:6px">
+            <div style="font-size:12px;color:#5b3e2b">Download Media</div>
+            <div style="display:flex;gap:8px">
+              <a class="btn secondary" href="/mnt/data/WhatsApp Image 2025-08-27 at 12.30.08 PM.jpeg" download>Download Photo</a>
+              <a class="btn secondary" href="/mnt/data/WhatsApp Video 2025-08-27 at 12.30.15 PM.mp4" download>Download Video</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="footer">May this new home be filled with peace, prosperity &amp; laughter — Om Shanti 🪔</div>
+    </div>
+  </div>
+
+  <script>
+    // Read guest name from URL param ?name=...
+    function getParam(name){
+      const url = new URL(window.location.href);
+      return url.searchParams.get(name);
+    }
+
+    function setGuestName(name){
+      const guestEl = document.getElementById('guestName');
+      const note = document.getElementById('customNote');
+      guestEl.textContent = name || 'Guest';
+      if(name){ note.textContent = 'Dear '+name+', we look forward to your blessings.' }
+    }
+
+    // On load: check param
+    window.addEventListener('DOMContentLoaded', ()=>{
+      const p = getParam('name');
+      setGuestName(p);
+      document.getElementById('nameInput').value = p || '';
+
+      // Pre-fill shareLink with current URL
+      document.getElementById('shareLink').value = window.location.href;
+    });
+
+    document.getElementById('applyBtn').addEventListener('click', ()=>{
+      const val = document.getElementById('nameInput').value.trim();
+      setGuestName(val);
+    });
+    
+document.getElementById('shareBtn').addEventListener('click', ()=>{
+  const name = document.getElementById('nameInput').value.trim();
+  // Use Bhavani invitation page link
+  const url = new URL(window.location.href);
+  url.pathname = '/bhavani_invitation_page.html'; // path to your second page
+  if(name) url.searchParams.set('name', name);
+  else url.searchParams.delete('name');
+  document.getElementById('shareLink').value = url.toString();
+  document.getElementById('shareLink').select();
+});
+
+    document.getElementById('rsvpBtn').addEventListener('click', ()=>{
+      alert('Thank you! You may message Aditya on WhatsApp to confirm your presence.');
+    });
+
+  </script>
+</body>
+</html>

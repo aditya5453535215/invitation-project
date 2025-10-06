@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Bhavani Family Invitation</title>
+  <style>
+    :root { --accent: #d4af37; }
+    html, body {
+      height:100%; margin:0;
+      background:#030617; color:#fff;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, 'Noto Sans', sans-serif;
+      display:flex; align-items:center; justify-content:center;
+    }
+    .card {
+      width:95%; max-width:420px;
+      background:rgba(255,255,255,0.03);
+      border:1px solid rgba(255,255,255,0.1);
+      border-radius:16px; box-shadow:0 4px 25px rgba(0,0,0,0.4);
+      overflow:hidden; padding:20px; text-align:center;
+    }
+    .guestHeader {
+      font-size:24px; font-weight:700; color:var(--accent);
+      margin:14px 0; text-shadow:0 2px 10px rgba(0,0,0,0.6);
+    }
+    video { width:100%; height:auto; border-radius:12px; background:#000; display:none; }
+    .venue {
+      display:none; margin-top:20px; text-align:center;
+      font-size:16px; color:#fff;
+    }
+    .mapsBtn {
+      display:inline-block; margin-top:10px;
+      padding:10px 16px; border-radius:8px;
+      background:rgba(255,255,255,0.03);
+      border:1px solid rgba(255,255,255,0.05);
+      color:var(--accent); text-decoration:none;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="guestHeader" id="guestName">Dear Guest</div>
+
+    <!-- Video sequence -->
+    <video id="video1" playsinline muted>
+      <source src="video2.mp4" type="video/mp4">
+    </video>
+
+    <video id="video2" playsinline autoplay >
+      <source src="video1.mp4" type="video/mp4">
+    </video>
+
+    <div class="venue" id="venue">
+      <h2 style="color:var(--accent)">Bhavani Villa (Amreli)</h2>
+      <div>21°35'33.9"N 71°06'30.8"E</div>
+      <a id="mapsLink" class="mapsBtn" target="_blank" rel="noopener">Open in Google Maps</a>
+    </div>
+  </div>
+
+  <script>
+    // Guest name from URL ?name=...
+const params = new URLSearchParams(window.location.search);
+const rawName = params.get('name') || 'Guest';
+const name = decodeURIComponent(rawName.replace(/\+/g,' '));
+document.getElementById('guestName').innerText = `Dear ${name}`;
+
+
+    // Map link
+    const lat = 21.59275, lng = 71.10855555555555;
+    document.getElementById('mapsLink').href = `https://www.google.com/maps?q=${lat},${lng}`;
+
+    const v1 = document.getElementById('video1');
+    const v2 = document.getElementById('video2');
+    const venue = document.getElementById('venue');
+
+    // Start first video
+    v1.style.display = 'block';
+    v1.play().catch(()=>v1.controls=true);
+
+    // After first video ends, show second video
+    v1.addEventListener('ended', ()=>{
+      v1.style.display = 'none';
+      v2.style.display = 'block';
+      v2.play().catch(()=>v2.controls=true);
+    });
+
+    // After second video ends, show venue
+    v2.addEventListener('ended', ()=>{
+      v2.style.display = 'none';
+      venue.style.display = 'block';
+    });
+  </script>
+</body>
+</html>
